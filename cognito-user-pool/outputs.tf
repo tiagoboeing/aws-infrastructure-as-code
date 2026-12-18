@@ -17,3 +17,8 @@ output "aws_cognito_user_pool_client_api_secret" {
   value     = aws_cognito_user_pool_client.api.client_secret
   sensitive = true
 }
+
+# Managed Login
+output "aws_cognito_managed_login_branding_id" {
+  value = try(aws_cognito_managed_login_branding.api[0].managed_login_branding_id, null)
+}
