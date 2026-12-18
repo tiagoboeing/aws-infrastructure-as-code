@@ -2,13 +2,14 @@
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.25.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 6.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.25.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 6.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | n/a |
 
 ## Modules
@@ -23,6 +24,7 @@ No modules.
 | [aws_acm_certificate_validation.certificate_validation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/acm_certificate_validation) | resource |
 | [aws_cognito_identity_provider.google](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_identity_provider) | resource |
 | [aws_cognito_identity_provider.linkedin](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_identity_provider) | resource |
+| [aws_cognito_managed_login_branding.api](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_managed_login_branding) | resource |
 | [aws_cognito_user_group.group](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_group) | resource |
 | [aws_cognito_user_pool.pool](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool) | resource |
 | [aws_cognito_user_pool_client.api](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_client) | resource |
@@ -42,6 +44,9 @@ No modules.
 | <a name="input_google_credentials"></a> [google\_credentials](#input\_google\_credentials) | Google OAuth settings | `map(string)` | `{}` | no |
 | <a name="input_linkedin_credentials"></a> [linkedin\_credentials](#input\_linkedin\_credentials) | Linkedin OIDC settings | `map(string)` | `{}` | no |
 | <a name="input_logout_urls"></a> [logout\_urls](#input\_logout\_urls) | List of allowed logout URLs | `list(string)` | `[]` | no |
+| <a name="input_managed_login_assets"></a> [managed\_login\_assets](#input\_managed\_login\_assets) | Images used by the Managed Login page (logos, favicon, backgrounds) | <pre>list(object({<br>    category   = string # e.g. PAGE_HEADER_LOGO, FORM_LOGO, FAVICON_ICO, PAGE_BACKGROUND<br>    color_mode = string # LIGHT, DARK or DYNAMIC<br>    path       = string # local file: .png, .jpg, .jpeg, .svg, .webp or .ico<br>  }))</pre> | `[]` | no |
+| <a name="input_managed_login_settings_path"></a> [managed\_login\_settings\_path](#input\_managed\_login\_settings\_path) | Path to a JSON file with Managed Login branding settings (exported from the Cognito branding designer). Empty uses Cognito defaults | `string` | `""` | no |
+| <a name="input_managed_login_version"></a> [managed\_login\_version](#input\_managed\_login\_version) | Login page version: 1 = Hosted UI (classic), 2 = Managed Login (new UI with branding designer) | `number` | `2` | no |
 | <a name="input_pool_name"></a> [pool\_name](#input\_pool\_name) | The name of the user pool | `string` | n/a | yes |
 | <a name="input_route53_private_zone"></a> [route53\_private\_zone](#input\_route53\_private\_zone) | n/a | `bool` | `false` | no |
 | <a name="input_route53_zone_domain"></a> [route53\_zone\_domain](#input\_route53\_zone\_domain) | Route53 zone domain (base domain) | `string` | `""` | no |
@@ -52,6 +57,7 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_aws_cognito_managed_login_branding_id"></a> [aws\_cognito\_managed\_login\_branding\_id](#output\_aws\_cognito\_managed\_login\_branding\_id) | Managed Login |
 | <a name="output_aws_cognito_user_pool_client_api_id"></a> [aws\_cognito\_user\_pool\_client\_api\_id](#output\_aws\_cognito\_user\_pool\_client\_api\_id) | Clients |
 | <a name="output_aws_cognito_user_pool_client_api_secret"></a> [aws\_cognito\_user\_pool\_client\_api\_secret](#output\_aws\_cognito\_user\_pool\_client\_api\_secret) | n/a |
 | <a name="output_aws_cognito_user_pool_domain"></a> [aws\_cognito\_user\_pool\_domain](#output\_aws\_cognito\_user\_pool\_domain) | n/a |
