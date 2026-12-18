@@ -21,7 +21,7 @@ resource "aws_s3_bucket" "bucket" {
   lifecycle {
     prevent_destroy = true
   }
-  
+
   tags = {
     Name = "${local.service_full_name}-terraform-state"
   }
@@ -30,7 +30,7 @@ resource "aws_s3_bucket" "bucket" {
 # Enable versioning to maintain state history
 resource "aws_s3_bucket_versioning" "terraform_state" {
   bucket = aws_s3_bucket.bucket.id
-  
+
   versioning_configuration {
     status = "Enabled"
   }
