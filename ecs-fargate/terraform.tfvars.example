@@ -1,0 +1,42 @@
+service_name = "my-api"
+stage        = "prod"
+
+# Existing VPC and public subnets (route to an Internet Gateway, no NAT) in 2+ AZs
+vpc_id            = "vpc-0123456789abcdef0"
+public_subnet_ids = ["subnet-0123456789abcdef0", "subnet-0fedcba9876543210"]
+
+# Optional: private endpoints the tasks must reach (e.g. a database over PrivateLink)
+# private_endpoint_access = {
+#   database = { security_group_id = "sg-0123456789abcdef0", port = 443 }
+# }
+
+route53_zone_domain = "example.com"
+api_domain          = "api.example.com"
+# origin_domain     = "origin-api.example.com" # default: origin-<api_domain>
+
+# Optional: migrate from App Runner (or anything behind CloudFront) without DNS changes.
+# The origin of this distribution is repointed to the new ALB.
+# existing_cloudfront_distribution_id = "E1234567890ABC"
+
+create_ecs_service = true # false on the first apply, push an image to ECR, then true
+container_port     = 3000
+
+task_cpu    = "512"
+task_memory = "1024"
+
+desired_count        = 1    # on-demand baseline
+enable_spot_mix      = true # + FARGATE_SPOT replicas for cheap multi-AZ redundancy
+spot_weight          = 1
+autoscaling_min_size = 1
+autoscaling_max_size = 5
+
+cors_allow_origins = ["https://example.com"]
+
+# Secrets resolved from SSM Parameter Store at container start
+ssm_secrets = {
+  DATABASE_URL = "/my-api/prod/database-url"
+}
+
+environment_variables = {
+  NODE_ENV = "production"
+}
