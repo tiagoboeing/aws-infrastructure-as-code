@@ -74,9 +74,10 @@ resource "aws_cognito_user_pool" "pool" {
     }
   }
 
+  # Uncomment to enable SMS (MFA / verification) through Amazon SNS
   # sms_configuration {
-  #   external_id    = "8653cf60-ad41-438e-808d-1f8679d9f388"
-  #   sns_caller_arn = "arn:aws:iam::847640070182:role/service-role/cognito-resume-dev"
+  #   external_id    = "<external-id>"
+  #   sns_caller_arn = "arn:aws:iam::<account-id>:role/service-role/<cognito-sns-role>"
   #   sns_region     = "us-east-1"
   # }
 
