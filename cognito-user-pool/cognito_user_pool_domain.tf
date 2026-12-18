@@ -7,8 +7,9 @@ resource "random_string" "hash" {
 resource "aws_cognito_user_pool_domain" "main" {
   user_pool_id = aws_cognito_user_pool.pool.id
 
-  domain          = var.domain != "" ? var.domain : join("-", [aws_cognito_user_pool.pool.name, lower(random_string.hash.result)])
-  certificate_arn = var.domain != "" ? aws_acm_certificate.certificate.arn : null
+  domain                = var.domain != "" ? var.domain : join("-", [aws_cognito_user_pool.pool.name, lower(random_string.hash.result)])
+  certificate_arn       = var.domain != "" ? aws_acm_certificate.certificate.arn : null
+  managed_login_version = var.managed_login_version # 1 = Hosted UI (classic), 2 = Managed Login with branding designer
 
   depends_on = [
     aws_acm_certificate.certificate

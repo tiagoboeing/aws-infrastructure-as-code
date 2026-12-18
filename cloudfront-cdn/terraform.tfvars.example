@@ -1,0 +1,2 @@
+route53_zone_domain = "example.com"
+cdn_domain          = "cdn.example.com"

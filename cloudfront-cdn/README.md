@@ -25,7 +25,7 @@ The pricing is based on the number of requests and the amount of data transferre
 
 ## How to use
 
-Change the values on `terraform.tfvars` file to your needs.
+Copy `terraform.tfvars.example` to `terraform.tfvars` and change the values to your needs.
 
 ```bash
 # See the changes
